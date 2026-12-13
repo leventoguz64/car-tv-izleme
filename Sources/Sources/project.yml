@@ -1,0 +1,16 @@
+name: AracTV
+options:
+  bundleIdPrefix: com.aractv
+targets:
+  AracTV:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aractv.player
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsArbitraryLoads: YES
+        INFOPLIST_KEY_UIBackgroundModes: audio
