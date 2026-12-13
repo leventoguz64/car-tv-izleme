@@ -1,0 +1,25 @@
+name: Build iOS IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode Project
+        run: xcodegen generate
+      - name: Build Unsigned IPA
+        run: |
+          xcodebuild -project AracTV.xcodeproj -scheme AracTV -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
+          mkdir -p Payload
+          cp -r ~/Library/Developer/Xcode/DerivedData/*/Build/Products/Release-iphoneos/AracTV.app Payload/
+          zip -r AracTV.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AracTV-IPA
+          path: AracTV.ipa
